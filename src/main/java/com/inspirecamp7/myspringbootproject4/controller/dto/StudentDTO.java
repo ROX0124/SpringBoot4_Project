@@ -16,14 +16,14 @@ public class StudentDTO {
     @AllArgsConstructor
     @Builder
     public static class Request {
-        @NotEmpty(message = "Student name is required")
-        @Size(max = 100, message = "Student name cannot exceed 100 characters")
+        @NotBlank(message = "Student name is required")
+        @Size(max = 30, message = "Student name cannot exceed 30 characters")
         private String name;
 
         @NotBlank(message = "Student number is required")
         @Size(max = 20, message = "Student number cannot exceed 20 characters")
         private String studentNumber;
-    }//Request
+    }//StudentDTO.Request
 
     //응답(Response)데이터를 저장하는 Static Inner 클래스
     @Data
@@ -36,11 +36,11 @@ public class StudentDTO {
         private String studentNumber;
 
         public static Response fromEntity(Student student) {
-            return Response.builder()
+            return Response.builder() //StudentDTO.ResponseBuilder
                     .id(student.getId())
                     .name(student.getName())
                     .studentNumber(student.getStudentNumber())
-                    .build();
+                    .build(); //StudentDTO.Response
         }
-    }//Response
+    }//StudentDTO.Response
 }
