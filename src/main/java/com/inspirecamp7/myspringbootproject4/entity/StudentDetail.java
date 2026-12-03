@@ -19,16 +19,16 @@ public class StudentDetail {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "student_detail_id")
     private Long id;
-    
-    @Column(nullable = false)
+
+    @Column
     private String address;
-    
+
     @Column(nullable = false, unique = true)
     private String phoneNumber;
 
     @Column(unique = true)
     private String email;
-    
+
     @Column
     private LocalDate dateOfBirth;
 
