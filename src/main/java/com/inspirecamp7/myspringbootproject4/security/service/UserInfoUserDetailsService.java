@@ -13,7 +13,7 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class  implements UserDetailsService {
+public class UserInfoUserDetailsService implements UserDetailsService {
 
     private final UserInfoRepository repository;
 
