@@ -23,7 +23,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())   // REST API 라 CSRF 토큰이 필요 없다
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/userinfos/new",
+                                "/api/userinfos/welcome","/api/userinfos/new",
                                 "/api/userinfos/login").permitAll()
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll())
