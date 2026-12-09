@@ -55,8 +55,8 @@ public class SecurityConfig {
                 //Token을 검증하는 JwtAuthenticationFilter를 AuthenticationFilter 보다 먼저 동작하도록 설정함
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint(authenticationEntryPoint())
-                        .accessDeniedHandler(auditedAccessDeniedHandler()))
+                        .authenticationEntryPoint(authenticationEntryPoint())   //401
+                        .accessDeniedHandler(auditedAccessDeniedHandler()))     //403
                 .build();
     }
 
